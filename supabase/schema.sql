@@ -18,3 +18,8 @@ create table if not exists public.roster (
 -- Lock both tables: with no policies, only the site's server can read or write them.
 alter table public.responses enable row level security;
 alter table public.roster    enable row level security;
+
+-- Let the site's server (service role) use the tables.
+-- Newer Supabase projects don't grant this automatically.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.responses, public.roster to service_role;
