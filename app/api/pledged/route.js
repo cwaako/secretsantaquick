@@ -3,14 +3,14 @@ import { db } from '../../../lib/supabase';
 
 export const dynamic = 'force-dynamic';
 
-// Public: only people who opted in. Opt-outs are never sent to the browser.
+// Public: only the number who opted in. No names reach the browser.
 async function handle() {
-  const { data, error } = await db().from('responses').select('name, wish').eq('choice', 'in').order('name');
+  const { count, error } = await db().from('responses').select('id', { count: 'exact', head: true }).eq('choice', 'in');
   if (error) {
     console.error('pledged: Supabase error', error);
     return NextResponse.json({ error: 'Could not load.', detail: error.message }, { status: 500 });
   }
-  return NextResponse.json({ people: data });
+  return NextResponse.json({ count: count || 0 });
 }
 
 export async function GET(req) {

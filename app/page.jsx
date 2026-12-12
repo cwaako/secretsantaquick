@@ -12,14 +12,14 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState(false);
   const [mine, setMine] = useState(null);
-  const [people, setPeople] = useState(null);
+  const [count, setCount] = useState(0);
 
   async function loadPeople() {
     try {
       const r = await fetch('/api/pledged', { cache: 'no-store' });
       const j = await r.json();
-      setPeople(j.people || []);
-    } catch { setPeople([]); }
+      setCount(j.count || 0);
+    } catch { setCount(0); }
   }
 
   useEffect(() => {
@@ -104,14 +104,8 @@ export default function Home() {
         )}
       </main>
 
-      <section className="list" aria-labelledby="lh">
-        <h2 id="lh">Who's in</h2>
-        <p className="tally">{people?.length ? <><b>{people.length}</b> pledged so far</> : ''}</p>
-        <ul className="people">
-          {people === null ? <li><span>Loading…</span></li>
-            : people.length === 0 ? <li><b>No one yet</b><span>Be the first.</span></li>
-            : people.map((p, i) => <li key={i}><b>🎁 {p.name}</b>{p.wish ? <span>{p.wish}</span> : null}</li>)}
-        </ul>
+      <section className="list" aria-live="polite">
+        <p className="tally">{count ? <><b>{count}</b> {count === 1 ? 'colleague has' : 'colleagues have'} pledged a gift so far 🎁</> : ''}</p>
       </section>
 
       {dialog && (

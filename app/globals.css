@@ -50,7 +50,7 @@ textarea{min-height:84px;resize:vertical}
 
 .list{padding-top:0}
 .list h2{font-size:26px;color:var(--gold);margin-bottom:4px}
-.tally{color:#cfe3d9;margin:0 0 14px}
+.tally{color:#fff;margin:0;text-align:center;font-size:17px}
 .tally b{color:#fff;font-size:20px}
 .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
 .people li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 14px}
