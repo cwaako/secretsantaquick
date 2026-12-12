@@ -22,8 +22,9 @@ function Sweet({ kind, color }) {
 export function Snow() {
   const [items, setItems] = useState([]);
   useEffect(() => {
-    const kinds = ['flake', 'flake', 'button', 'button', 'button', 'bonbon', 'truffle', 'cane'];
-    setItems(Array.from({ length: 34 }, () => {
+    // About 4 in 5 are snowflakes; the rest are sweets
+    const kinds = ['flake', 'flake', 'flake', 'flake', 'flake', 'flake', 'flake', 'flake', 'button', 'bonbon', 'truffle', 'cane'];
+    setItems(Array.from({ length: 48 }, () => {
       const kind = kinds[Math.floor(Math.random() * kinds.length)];
       return {
         kind, color: COATS[Math.floor(Math.random() * COATS.length)],
