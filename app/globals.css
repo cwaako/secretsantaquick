@@ -1,14 +1,15 @@
-:root{--bg:#0f3b2e;--card:#fffaf0;--ink:#1d1a16;--soft:#5b5246;--red:#c8102e;--gold:#f4c542;--line:#e6dcc8;--field:#fff;--ff:"Century Gothic",CenturyGothic,"Didact Gothic",AppleGothic,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#08231b;--card:#14322a;--ink:#f6efe2;--soft:#c9bfae;--line:#2c4c42;--field:#0d2620}}
+:root{--bg:#1f7a4d;--glow:#36a86e;--card:#fffaf0;--ink:#1d1a16;--soft:#5b5246;--red:#c8102e;--gold:#f4c542;--line:#e6dcc8;--field:#fff;--ff:"Century Gothic",CenturyGothic,"Didact Gothic",AppleGothic,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#145a39;--glow:#23804f;--card:#14322a;--ink:#f6efe2;--soft:#c9bfae;--line:#2c4c42;--field:#0d2620}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#f6efe2;font:16px/1.6 var(--ff);overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse 120% 70% at 50% 0,var(--glow),var(--bg) 70%) fixed var(--bg);color:#f6efe2;font:16px/1.6 var(--ff);overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:var(--ff);font-weight:700;line-height:1.1;margin:0}
 button,input,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.f{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
+.f{position:absolute;top:-30px;color:#fff;opacity:.85;animation:fall linear infinite}
+.sweet{opacity:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.sweet svg{display:block;width:100%;height:100%}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 
 header{position:relative;z-index:1;text-align:center;padding:36px 16px 8px;max-width:760px;margin:0 auto}
@@ -20,7 +21,7 @@ header h1{font-size:clamp(40px,8vw,64px);color:var(--gold)}
 @keyframes blink{50%{opacity:.35}}
 .promise{font-size:clamp(19px,3.6vw,24px);line-height:1.35;margin:0 0 6px;color:#fff}
 .promise b{color:var(--gold)}
-.sub{color:#cfe3d9;margin:0 auto;max-width:560px}
+.sub{color:#fff;font-weight:700;margin:0 auto;max-width:560px}
 .info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0 0}
 .info div{background:var(--gold);color:#3a1d05;border-radius:14px;padding:10px 20px;box-shadow:0 4px 0 #a07c1a}
 .info span{display:block;font-size:13px;font-weight:700}

@@ -62,10 +62,9 @@ export default function Home() {
         <h1>Secret Santa</h1>
         <Lights />
         <p className="promise">To join, you should be <b>willing to buy a gift</b>.</p>
-        <p className="sub">Please respond, in or out.</p>
+        <p className="sub">Budget: Open</p>
         <div className="info">
           <div><span>Exchange</span><b>Fri, 18 Dec</b></div>
-          <div><span>Budget</span><b>Open</b></div>
         </div>
         <div className="terms"><b>The deal:</b> opt in, give a gift, receive a gift.</div>
       </header>
