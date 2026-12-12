@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db, keyOf } from '../../../lib/supabase';
 
-export async function POST(req) {
+async function handle(req) {
   let body;
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'Bad request.' }, { status: 400 }); }
 
@@ -15,6 +15,17 @@ export async function POST(req) {
     { name, name_key: keyOf(name), choice, wish, updated_at: new Date().toISOString() },
     { onConflict: 'name_key' }
   );
-  if (error) return NextResponse.json({ error: 'Could not save. Please try again.' }, { status: 500 });
+  if (error) {
+    console.error('respond: Supabase error', error);
+    return NextResponse.json({ error: 'Could not save. Please try again.', detail: error.message }, { status: 500 });
+  }
   return NextResponse.json({ ok: true });
+}
+
+export async function POST(req) {
+  try { return await handle(req); }
+  catch (e) {
+    console.error('POST failed', e);
+    return NextResponse.json({ error: 'Server error.', detail: String(e?.message || e) }, { status: 500 });
+  }
 }

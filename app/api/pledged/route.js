@@ -4,8 +4,19 @@ import { db } from '../../../lib/supabase';
 export const dynamic = 'force-dynamic';
 
 // Public: only people who opted in. Opt-outs are never sent to the browser.
-export async function GET() {
+async function handle() {
   const { data, error } = await db().from('responses').select('name, wish').eq('choice', 'in').order('name');
-  if (error) return NextResponse.json({ error: 'Could not load.' }, { status: 500 });
+  if (error) {
+    console.error('pledged: Supabase error', error);
+    return NextResponse.json({ error: 'Could not load.', detail: error.message }, { status: 500 });
+  }
   return NextResponse.json({ people: data });
+}
+
+export async function GET(req) {
+  try { return await handle(req); }
+  catch (e) {
+    console.error('GET failed', e);
+    return NextResponse.json({ error: 'Server error.', detail: String(e?.message || e) }, { status: 500 });
+  }
 }
