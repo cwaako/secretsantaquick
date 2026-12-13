@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Snow, Lights } from './Festive';
+import { Snow, Lights, burstFrom } from './Festive';
 
 const STORE = 'ss-mine';
 
@@ -81,7 +81,12 @@ export default function Home() {
         ) : (
           <section className="card" aria-labelledby="fh">
             <h2 id="fh">Your answer</h2>
-            <form noValidate onSubmit={(e) => { e.preventDefault(); respond('in'); }}>
+            <form noValidate onSubmit={(e) => {
+              e.preventDefault();
+              // Celebrate only a valid opt-in: a name and the gift pledge ticked
+              if (name.trim() && ok) burstFrom(e.nativeEvent.submitter);
+              respond('in');
+            }}>
               <label htmlFor="nm">Full name</label>
               <input type="text" id="nm" maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
               <label htmlFor="wish">Gift hint <small>(optional)</small></label>
